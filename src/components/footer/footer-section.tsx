@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ASSETS } from '@/lib/assets'
 import { PageContainer } from '@/components/layout/page-container'
 import { SafeImage } from '@/components/ui/safe-image'
@@ -34,9 +35,12 @@ export function FooterSection() {
             ))}
           </div>
 
-          <p className="w-full font-[family-name:var(--font-inter)] text-xs font-medium leading-4 text-[var(--color-holly-100)] [font-feature-settings:'ss11'_on,'liga'_off,'calt'_off] lg:w-auto lg:shrink-0 lg:text-right">
-            2026 Verxa Technologies Ltd © All rights reserved.
-          </p>
+          <div className="flex w-full flex-col gap-2 font-[family-name:var(--font-inter)] text-xs font-medium leading-4 text-[var(--color-holly-100)] [font-feature-settings:'ss11'_on,'liga'_off,'calt'_off] lg:w-auto lg:shrink-0 lg:flex-row lg:items-center lg:gap-6">
+            <Link href="/privacy" className="transition-opacity hover:opacity-80">
+              Privacy Policy
+            </Link>
+            <p className="lg:text-right">2026 Verxa Technologies Ltd © All rights reserved.</p>
+          </div>
         </div>
       </PageContainer>
 
