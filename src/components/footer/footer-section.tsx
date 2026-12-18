@@ -11,6 +11,12 @@ const SOCIAL_LINKS = [
   { href: '/', label: 'Telegram', icon: ASSETS.footer.telegram },
 ] as const
 
+const LEGAL_LINKS = [
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/delete-account', label: 'Delete your account' },
+] as const
+
 /** Copies per marquee half — each "Verxa" is ~60vw, so 3 always overfills the viewport */
 const WORDMARK_REPEAT = 3
 
@@ -36,10 +42,12 @@ export function FooterSection() {
           </div>
 
           <div className="flex w-full flex-col gap-2 font-[family-name:var(--font-inter)] text-xs font-medium leading-4 text-[var(--color-holly-100)] [font-feature-settings:'ss11'_on,'liga'_off,'calt'_off] lg:w-auto lg:shrink-0 lg:flex-row lg:items-center lg:gap-6">
-            <Link href="/privacy" className="transition-opacity hover:opacity-80">
-              Privacy Policy
-            </Link>
-            <p className="lg:text-right">2026 Verxa Technologies Ltd © All rights reserved.</p>
+            {LEGAL_LINKS.map(({ href, label }) => (
+              <Link key={href} href={href} className="transition-opacity hover:opacity-80">
+                {label}
+              </Link>
+            ))}
+            <p className="lg:text-right">2026 Verxa Digital Technologies Limited © All rights reserved.</p>
           </div>
         </div>
       </PageContainer>
