@@ -8,7 +8,7 @@
 // it places the freeze, so after a server error or a lost answer a retry can
 // only ever answer "invalid". That is why nothing here offers one.
 
-export const SUPPORT_EMAIL = "hello@verxa.io"
+export { SUPPORT_EMAIL } from "./contact"
 
 // `randomBytes(32).toString("hex")` on the backend: always 64 lowercase hex
 // characters. Anything else can't be a token, so it isn't sent.
